@@ -1,0 +1,6 @@
+{
+  "name": "فجر ديسمبر (مباركة ربنا)",
+  "description": "مشروع فجر ديسمبر (مباركة ربنا)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

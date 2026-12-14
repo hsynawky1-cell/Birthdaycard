@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-display: "Readex Pro", "Tajawal", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scaleY(1) rotate(-1.5deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(1.08) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candle-flicker 1.4s ease-in-out infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-type-cursor {
+  animation: cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes companion-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@keyframes companion-wave {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(-4deg) translateY(-5px);
+  }
+  75% {
+    transform: rotate(4deg) translateY(-3px);
+  }
+}
+
+@keyframes companion-cheer {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  30% {
+    transform: translateY(-10px) scale(1.045);
+  }
+  60% {
+    transform: translateY(-3px) scale(0.99);
+  }
+}
+
+@keyframes heart-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.85);
+  }
+}
+
+.animate-companion-float {
+  animation: companion-float 3.4s ease-in-out infinite;
+}
+
+.animate-companion-wave {
+  animation: companion-wave 0.9s ease-in-out 3;
+}
+
+.animate-companion-cheer {
+  animation: companion-cheer 0.85s ease-in-out 2;
+}
+
+.animate-heart-rise {
+  animation: heart-rise 1.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-candle-flame,
+  .animate-type-cursor,
+  .animate-companion-float,
+  .animate-companion-wave,
+  .animate-companion-cheer,
+  .animate-heart-rise {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
